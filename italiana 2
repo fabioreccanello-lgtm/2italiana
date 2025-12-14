@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passaporte Italiano - Aula 3</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fcfcfc;
+      color: #333;
+      line-height: 1.7;
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Lora', serif;
+    }
+    h1 {
+      text-align: center;
+      font-size: 2.5em;
+      margin-bottom: 30px;
+      padding: 15px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #008C45 0%, #F4F5F0 50%, #CD212A 100%);
+      color: #333;
+      border: 1px solid #ddd;
+    }
+    h2 {
+      color: #005a2c; /* Verde escuro */
+      border-bottom: 2px solid #CD212A; /* Vermelho */
+      padding-bottom: 5px;
+      margin-top: 40px;
+    }
+    h3 {
+      color: #b21b22; /* Vermelho escuro */
+    }
+    code {
+      background: #eef8f2;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 0.95em;
+      border: 1px solid #d0e8d9;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      font-size: 1em;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #008C45; /* Verde */
+      color: white;
+      font-weight: 600;
+    }
+    tr:nth-child(even) {
+      background-color: #f8f8f8;
+    }
+    
+    /* Estilo do Botão de Áudio */
+    .audio-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.3em;
+      color: #CD212A;
+      vertical-align: middle;
+      transition: transform 0.2s, color 0.2s;
+      padding: 0 5px;
+    }
+    .audio-btn:hover {
+        transform: scale(1.2);
+        color: #008C45;
+    }
+    .audio-btn:active {
+        transform: scale(0.9);
+    }
+
+    .nota-gramatical, .nota-dica, .bloco-cultural {
+      background: #fdfbeA;
+      border-left: 5px solid #008C45; /* Verde */
+      padding: 15px 20px;
+      margin: 25px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    .nota-dica { border-left-color: #CD212A; background: #fff0f1; }
+    .bloco-cultural { border-left-color: #005a2c; background: #eef8f2; }
+    
+    .secao-exercicios {
+      background-color: #f4f9ff;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 25px 0;
+      border: 1px solid #d1e3ff;
+    }
+    .exercise-list li { margin-bottom: 15px; }
+    
+    .gabarito-oculto {
+      background-color: #b21b22;
+      color: #b21b22;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-weight: bold;
+      transition: color 0.3s, background-color 0.3s;
+      cursor: pointer;
+      border: 1px dashed #b21b22;
+      user-select: none;
+    }
+    .gabarito-oculto:hover {
+      background-color: #fff0f1;
+      color: #b21b22;
+    }
+    .pronuncia-guia {
+        font-style: italic;
+        color: #555;
+        font-size: 0.9em;
+    }
+    .ipa {
+        font-family: 'Courier New', Courier, monospace;
+        color: #444;
+        font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Script de Áudio (SpeechSynthesis) -->
+<script>
+    function speak(text) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'it-IT';
+        utterance.rate = 0.9; 
+        utterance.pitch = 1;
+        const voices = window.speechSynthesis.getVoices();
+        const italianVoice = voices.find(voice => voice.lang.includes('it'));
+        if (italianVoice) {
+            utterance.voice = italianVoice;
+        }
+        window.speechSynthesis.speak(utterance);
+    }
+</script>
+
+<h1>📘 Aula 3: Quem é Você? 🇮🇹<br>(Chi Sei?)</h1>
+
+<!-- Introdução -->
+<h2>1. Introdução</h2>
+<p><em>Ciao e bentornato/a!</em> Saber se apresentar e pedir informações pessoais é a base de qualquer conversa. Na aula de hoje, vamos aprender exatamente isso. O tema é "Informações Pessoais", e para isso vamos dominar o verbo <strong>avere</strong> (ter), essencial para falar sua idade e muito mais. Também vamos revisar os <strong>pronomes pessoais</strong> (eu, você, ele...) e, o mais importante, aprender a fazer perguntas básicas com as palavras interrogativas como <strong>Chi?</strong> (Quem?), <strong>Cosa?</strong> (O quê?) e <strong>Dove?</strong> (Onde?). Ao final desta aula, você terá as ferramentas para iniciar um diálogo e conhecer melhor as pessoas. <em>Pronto/a a presentarti?</em> (Pronto/a para se apresentar?)</p>
+
+<!-- Vocabulário -->
+<h2>2. Vocabulário-chave: Informações Pessoais</h2>
+<table>
+  <tr>
+    <th>Italiano + Áudio</th>
+    <th>Tradução / Pronúncia</th>
+    <th>Italiano + Áudio</th>
+    <th>Tradução / Pronúncia</th>
+  </tr>
+  <tr>
+    <td><strong>Il nome</strong> <button class="audio-btn" onclick="speak('Il nome')">🔊</button></td>
+    <td>O nome<br><span class="ipa">/il ˈno.me/</span><br><span class="pronuncia-guia">(Il NÔ-me)</span></td>
+    <td><strong>La domanda</strong> <button class="audio-btn" onclick="speak('La domanda')">🔊</button></td>
+    <td>A pergunta<br><span class="ipa">/la doˈman.da/</span><br><span class="pronuncia-guia">(La do-MÁN-da)</span></td>
+  </tr>
+  <tr>
+    <td><strong>Il cognome</strong> <button class="audio-btn" onclick="speak('Il cognome')">🔊</button></td>
+    <td>O sobrenome<br><span class="ipa">/il koɲˈɲo.me/</span><br><span class="pronuncia-guia">(Il co-NHÔ-me)</span></td>
+    <td><strong>La risposta</strong> <button class="audio-btn" onclick="speak('La risposta')">🔊</button></td>
+    <td>A resposta<br><span class="ipa">/la riˈspo.sta/</span><br><span class="pronuncia-guia">(La ri-SPÔS-ta)</span></td>
+  </tr>
+  <tr>
+    <td><strong>L'età</strong> <button class="audio-btn" onclick="speak('L\'età')">🔊</button></td>
+    <td>A idade<br><span class="ipa">/leˈta/</span><br><span class="pronuncia-guia">(Le-TÁ)</span></td>
+    <td><strong>L'indirizzo</strong> <button class="audio-btn" onclick="speak('L\'indirizzo')">🔊</button></td>
+    <td>O endereço<br><span class="ipa">/lin.diˈrit.tso/</span><br><span class="pronuncia-guia">(Lin-di-RÍT-tso)</span></td>
+  </tr>
+    <tr>
+    <td><strong>La professione</strong> <button class="audio-btn" onclick="speak('La professione')">🔊</button></td>
+    <td>A profissão<br><span class="ipa">/la pro.fesˈsjo.ne/</span><br><span class="pronuncia-guia">(La pro-fes-SIÔ-ne)</span></td>
+    <td><strong>La città</strong> <button class="audio-btn" onclick="speak('La città')">🔊</button></td>
+    <td>A cidade<br><span class="ipa">/la tʃitˈta/</span><br><span class="pronuncia-guia">(La tchi-TÁ)</span></td>
+  </tr>
+  <tr>
+    <td><strong>Il lavoro</strong> <button class="audio-btn" onclick="speak('Il lavoro')">🔊</button></td>
+    <td>O trabalho<br><span class="ipa">/il laˈvo.ro/</span><br><span class="pronuncia-guia">(Il la-VÔ-ro)</span></td>
+    <td><strong>Il paese</strong> <button class="audio-btn" onclick="speak('Il paese')">🔊</button></td>
+    <td>O país<br><span class="ipa">/il paˈe.ze/</span><br><span class="pronuncia-guia">(Il pa-Ê-ze)</span></td>
+  </tr>
+   <tr>
+    <td><strong>La nazionalità</strong> <button class="audio-btn" onclick="speak('La nazionalità')">🔊</button></td>
+    <td>A nacionalidade<br><span class="ipa">/la nat.tsjo.na.liˈta/</span><br><span class="pronuncia-guia">(La na-tsio-na-li-TÁ)</span></td>
+    <td><strong>La lingua</strong> <button class="audio-btn" onclick="speak('La lingua')">🔊</button></td>
+    <td>A língua<br><span class="ipa">/la ˈliŋ.ɡwa/</span><br><span class="pronuncia-guia">(La LÍN-gua)</span></td>
+  </tr>
+   <tr>
+    <td><strong>Lo stato civile</strong> <button class="audio-btn" onclick="speak('Lo stato civile')">🔊</button></td>
+    <td>O estado civil<br><span class="ipa">/lo ˈsta.to tʃiˈvi.le/</span><br><span class="pronuncia-guia">(Lo STÁ-to tchi-VÍ-le)</span></td>
+    <td><strong>Il documento</strong> <button class="audio-btn" onclick="speak('Il documento')">🔊</button></td>
+    <td>O documento<br><span class="ipa">/il do.kuˈmen.to/</span><br><span class="pronuncia-guia">(Il do-cu-MÊN-to)</span></td>
+  </tr>
+   <tr>
+    <td><strong>Sposato/a</strong> <button class="audio-btn" onclick="speak('Sposato')">🔊</button></td>
+    <td>Casado/a<br><span class="ipa">/spoˈza.to/</span><br><span class="pronuncia-guia">(Spo-ZÁ-to/a)</span></td>
+    <td><strong>Il passaporto</strong> <button class="audio-btn" onclick="speak('Il passaporto')">🔊</button></td>
+    <td>O passaporte<br><span class="ipa">/il pas.saˈpɔr.to/</span><br><span class="pronuncia-guia">(Il pas-sa-PÓR-to)</span></td>
+  </tr>
+    <tr>
+    <td><strong>Celibe / Nubile</strong> <button class="audio-btn" onclick="speak('Celibe')">🔊</button></td>
+    <td>Solteiro / Solteira<br><span class="ipa">/ˈtʃɛ.li.be/, /ˈnu.bi.le/</span><br><span class="pronuncia-guia">(TCHÊ-li-be / NÚ-bi-le)</span></td>
+    <td><strong>Il numero di telefono</strong> <button class="audio-btn" onclick="speak('Il numero di telefono')">🔊</button></td>
+    <td>O número de telefone<br><span class="ipa">/il ˈnu.me.ro di teˈlɛ.fo.no/</span><br><span class="pronuncia-guia">(Il NÚ-me-ro di te-LÉ-fo-no)</span></td>
+  </tr>
+    <tr>
+    <td><strong>L'amico / L'amica</strong> <button class="audio-btn" onclick="speak('L\'amico')">🔊</button></td>
+    <td>O amigo / A amiga<br><span class="ipa">/laˈmi.ko/, /laˈmi.ka/</span><br><span class="pronuncia-guia">(La-MÍ-co / La-MÍ-ca)</span></td>
+    <td><strong>L'e-mail</strong> <button class="audio-btn" onclick="speak('L\'e-mail')">🔊</button></td>
+    <td>O e-mail<br><span class="ipa">/leˈmɛil/</span><br><span class="pronuncia-guia">(Le-mêil)</span></td>
+  </tr>
+</table>
+
+<!-- Gramática Essencial -->
+<h2>3. Gramática Essencial</h2>
+<div class="nota-gramatical">
+  <h4>💡 O Verbo AVERE (Ter)</h4>
+  <p>Como vimos brevemente na aula sobre a família, o verbo <em>avere</em> é fundamental para indicar posse e idade, além de ser usado em muitas expressões. Ele é irregular e a letra 'H' é sempre muda.</p>
+  <table>
+    <tr><th>Pronome</th><th>Verbo Avere + Áudio</th><th>Tradução</th></tr>
+    <tr><td>Io</td><td><strong>ho</strong> <button class="audio-btn" onclick="speak('ho')">🔊</button></td><td>tenho</td></tr>
+    <tr><td>Tu</td><td><strong>hai</strong> <button class="audio-btn" onclick="speak('hai')">🔊</button></td><td>tem (informal)</td></tr>
+    <tr><td>Lui/Lei/Lei</td><td><strong>ha</strong> <button class="audio-btn" onclick="speak('ha')">🔊</button></td><td>tem (ele/ela/o(a) senhor(a))</td></tr>
+    <tr><td>Noi</td><td><strong>abbiamo</strong> <button class="audio-btn" onclick="speak('abbiamo')">🔊</button></td><td>temos</td></tr>
+    <tr><td>Voi</td><td><strong>avete</strong> <button class="audio-btn" onclick="speak('avete')">🔊</button></td><td>têm</td></tr>
+    <tr><td>Loro</td><td><strong>hanno</strong> <button class="audio-btn" onclick="speak('hanno')">🔊</button></td><td>têm</td></tr>
+  </table>
+</div>
+
+<div class="nota-gramatical">
+    <h4>💡 Pronomes Pessoais Sujeito (I Pronomi Personali Soggetto)</h4>
+    <p>Os pronomes sujeito indicam quem realiza a ação. Em italiano, eles são frequentemente omitidos, pois a conjugação do verbo já deixa claro quem é o sujeito. Eles são usados para dar ênfase ou evitar ambiguidade.</p>
+    <table>
+        <tr><th>Pronome + Áudio</th><th>Tradução</th><th>Exemplo + Áudio</th></tr>
+        <tr><td><strong>Io</strong> <button class="audio-btn" onclick="speak('Io')">🔊</button></td><td>Eu</td><td><strong>Io</strong> sono Marco, e tu? <button class="audio-btn" onclick="speak('Io sono Marco, e tu?')">🔊</button></td></tr>
+        <tr><td><strong>Tu</strong> <button class="audio-btn" onclick="speak('Tu')">🔊</button></td><td>Tu, Você (informal)</td><td><strong>Tu</strong> di dove sei? <button class="audio-btn" onclick="speak('Tu di dove sei?')">🔊</button></td></tr>
+        <tr><td><strong>Lui</strong> <button class="audio-btn" onclick="speak('Lui')">🔊</button></td><td>Ele</td><td><strong>Lui</strong> ha 30 anni. <button class="audio-btn" onclick="speak('Lui ha 30 anni.')">🔊</button></td></tr>
+        <tr><td><strong>Lei</strong> <button class="audio-btn" onclick="speak('Lei')">🔊</button></td><td>Ela</td><td><strong>Lei</strong> è mia sorella. <button class="audio-btn" onclick="speak('Lei è mia sorella.')">🔊</button></td></tr>
+        <tr><td><strong>Lei</strong> (formal)</td><td>O(a) Senhor(a)</td><td><strong>Lei</strong> come si chiama? <button class="audio-btn" onclick="speak('Lei come si chiama?')">🔊</button></td></tr>
+        <tr><td><strong>Noi</strong> <button class="audio-btn" onclick="speak('Noi')">🔊</button></td><td>Nós</td><td><strong>Noi</strong> siamo brasiliani. <button class="audio-btn" onclick="speak('Noi siamo brasiliani.')">🔊</button></td></tr>
+        <tr><td><strong>Voi</strong> <button class="audio-btn" onclick="speak('Voi')">🔊</button></td><td>Vós, Vocês</td><td>Cosa fate <strong>voi</strong>? <button class="audio-btn" onclick="speak('Cosa fate voi?')">🔊</button></td></tr>
+        <tr><td><strong>Loro</strong> <button class="audio-btn" onclick="speak('Loro')">🔊</button></td><td>Eles, Elas</td><td><strong>Loro</strong> sono i miei amici. <button class="audio-btn" onclick="speak('Loro sono i miei amici.')">🔊</button></td></tr>
+    </table>
+</div>
+
+<div class="nota-gramatical">
+    <h4>💡 As Palavras Interrogativas (Le Parole Interrogative)</h4>
+    <p>Para obter informações, você precisa saber perguntar! Estas palavras são a base de qualquer pergunta.</p>
+    <table>
+        <tr><th>Palavra + Áudio</th><th>Tradução</th><th>Exemplo + Áudio</th></tr>
+        <tr><td><strong>Chi?</strong> <button class="audio-btn" onclick="speak('Chi?')">🔊</button></td><td>Quem?</td><td><strong>Chi</strong> è quel signore? <button class="audio-btn" onclick="speak('Chi è quel signore?')">🔊</button> (Quem é aquele senhor?)</td></tr>
+        <tr><td><strong>Cosa? / Che cosa?</strong> <button class="audio-btn" onclick="speak('Cosa?')">🔊</button></td><td>O quê?</td><td><strong>Cosa</strong> fai nella vita? <button class="audio-btn" onclick="speak('Cosa fai nella vita?')">🔊</button> (O que você faz da vida?)</td></tr>
+        <tr><td><strong>Dove?</strong> <button class="audio-btn" onclick="speak('Dove?')">🔊</button></td><td>Onde?</td><td><strong>Dove</strong> abiti? <button class="audio-btn" onclick="speak('Dove abiti?')">🔊</button> (Onde você mora?)</td></tr>
+        <tr><td><strong>Quando?</strong> <button class="audio-btn" onclick="speak('Quando?')">🔊</button></td><td>Quando?</td><td><strong>Quando</strong> sei nato? <button class="audio-btn" onclick="speak('Quando sei nato?')">🔊</button> (Quando você nasceu?)</td></tr>
+        <tr><td><strong>Perché?</strong> <button class="audio-btn" onclick="speak('Perché?')">🔊</button></td><td>Por quê?</td><td><strong>Perché</strong> studi l'italiano? <button class="audio-btn" onclick="speak('Perché studi l\'italiano?')">🔊</button> (Por que você estuda italiano?)</td></tr>
+        <tr><td><strong>Come?</strong> <button class="audio-btn" onclick="speak('Come?')">🔊</button></td><td>Como?</td><td><strong>Come</strong> ti chiami? <button class="audio-btn" onclick="speak('Come ti chiami?')">🔊</button> (Como você se chama?)</td></tr>
+        <tr><td><strong>Quale?</strong> <button class="audio-btn" onclick="speak('Quale?')">🔊</button></td><td>Qual?</td><td><strong>Quale</strong> è il tuo indirizzo? <button class="audio-btn" onclick="speak('Qual è il tuo indirizzo?')">🔊</button> (Qual é o seu endereço?)</td></tr>
+        <tr><td><strong>Quanto/a/i/e?</strong> <button class="audio-btn" onclick="speak('Quanto?')">🔊</button></td><td>Quanto/a/s?</td><td><strong>Quanti</strong> anni hai? <button class="audio-btn" onclick="speak('Quanti anni hai?')">🔊</button> (Quantos anos você tem?)</td></tr>
+    </table>
+</div>
+
+<!-- Frases Essenciais -->
+<h2>4. Frases Essenciais para o Dia a Dia</h2>
+<table>
+    <tr><th>Italiano + Áudio</th><th>Pronúncia (IPA / Simplificada)</th><th>Tradução</th></tr>
+    <tr><td>1. Come ti chiami? <button class="audio-btn" onclick="speak('Come ti chiami?')">🔊</button></td><td><span class="ipa">/ˈko.me ti ˈkja.mi/</span><br><span class="pronuncia-guia">(CÔ-me ti QUIÁ-mi?)</span></td><td>Como você se chama?</td></tr>
+    <tr><td>2. Mi chiamo Paolo. E tu? <button class="audio-btn" onclick="speak('Mi chiamo Paolo. E tu?')">🔊</button></td><td><span class="ipa">/mi ˈkja.mo ˈpa.o.lo e ˈtu/</span><br><span class="pronuncia-guia">(Mi QUIÁ-mo PÁ-o-lo. E tu?)</span></td><td>Eu me chamo Paolo. E você?</td></tr>
+    <tr><td>3. Qual è il tuo cognome? <button class="audio-btn" onclick="speak('Qual è il tuo cognome?')">🔊</button></td><td><span class="ipa">/ˈkwal ɛ il ˈtu.o koɲˈɲo.me/</span><br><span class="pronuncia-guia">(Quál é il TÚ-o co-NHÔ-me?)</span></td><td>Qual é o seu sobrenome?</td></tr>
+    <tr><td>4. Il mio cognome è Rossi. <button class="audio-btn" onclick="speak('Il mio cognome è Rossi.')">🔊</button></td><td><span class="ipa">/il ˈmi.o koɲˈɲo.me ɛ ˈros.si/</span><br><span class="pronuncia-guia">(Il MÍ-o co-NHÔ-me é RÓS-si)</span></td><td>Meu sobrenome é Rossi.</td></tr>
+    <tr><td>5. Quanti anni hai? <button class="audio-btn" onclick="speak('Quanti anni hai?')">🔊</button></td><td><span class="ipa">/ˈkwan.ti ˈan.ni ˈai/</span><br><span class="pronuncia-guia">(QUÁN-ti ÁN-ni ái?)</span></td><td>Quantos anos você tem?</td></tr>
+    <tr><td>6. Ho venticinque anni. <button class="audio-btn" onclick="speak('Ho venticinque anni.')">🔊</button></td><td><span class="ipa">/ɔ ven.tiˈtʃiŋ.kwe ˈan.ni/</span><br><span class="pronuncia-guia">(Ó ven-ti-TCHÍN-que ÁN-ni)</span></td><td>Eu tenho vinte e cinco anos.</td></tr>
+    <tr><td>7. Di dove sei? <button class="audio-btn" onclick="speak('Di dove sei?')">🔊</button></td><td><span class="ipa">/di ˈdo.ve ˈsɛi/</span><br><span class="pronuncia-guia">(Di DÔ-ve séi?)</span></td><td>De onde você é?</td></tr>
+    <tr><td>8. Sono brasiliano, di Rio de Janeiro. <button class="audio-btn" onclick="speak('Sono brasiliano, di Rio de Janeiro.')">🔊</button></td><td><span class="ipa">/ˈso.no bra.siˈlja.no di ˈri.o de ʒaˈnej.ro/</span><br><span class="pronuncia-guia">(SÔ-no bra-zi-LIÁ-no, di RÍ-o de ja-NÊI-ro)</span></td><td>Sou brasileiro, do Rio de Janeiro.</td></tr>
+    <tr><td>9. Dove abiti? <button class="audio-btn" onclick="speak('Dove abiti?')">🔊</button></td><td><span class="ipa">/ˈdo.ve ˈa.bi.ti/</span><br><span class="pronuncia-guia">(DÔ-ve Á-bi-ti?)</span></td><td>Onde você mora?</td></tr>
+    <tr><td>10. Abito a Roma, in Via Cavour. <button class="audio-btn" onclick="speak('Abito a Roma, in Via Cavour.')">🔊</button></td><td><span class="ipa">/ˈa.bi.to a ˈro.ma in ˈvi.a kaˈvur/</span><br><span class="pronuncia-guia">(Á-bi-to a RÔ-ma, in VÍ-a Ca-VÚR)</span></td><td>Moro em Roma, na Rua Cavour.</td></tr>
+    <tr><td>11. Cosa fai nella vita? <button class="audio-btn" onclick="speak('Cosa fai nella vita?')">🔊</button></td><td><span class="ipa">/ˈkɔ.za ˈfai ˈnel.la ˈvi.ta/</span><br><span class="pronuncia-guia">(CÓ-za fái NÉL-la VÍ-ta?)</span></td><td>O que você faz da vida? (Qual sua profissão?)</td></tr>
+    <tr><td>12. Faccio l'insegnante. / Sono un insegnante. <button class="audio-btn" onclick="speak('Faccio l\'insegnante.')">🔊</button></td><td><span class="ipa">/ˈfat.tʃo lin.seɲˈɲan.te/</span><br><span class="pronuncia-guia">(FÁ-tcho lin-se-NHÁN-te)</span></td><td>Sou professor(a).</td></tr>
+    <tr><td>13. Qual è la tua professione? <button class="audio-btn" onclick="speak('Qual è la tua professione?')">🔊</button></td><td><span class="ipa">/ˈkwal ɛ la ˈtu.a pro.fesˈsjo.ne/</span><br><span class="pronuncia-guia">(Quál é la TÚ-a pro-fes-SIÔ-ne?)</span></td><td>Qual é a sua profissão?</td></tr>
+    <tr><td>14. Che lavoro fai? <button class="audio-btn" onclick="speak('Che lavoro fai?')">🔊</button></td><td><span class="ipa">/ke laˈvo.ro ˈfai/</span><br><span class="pronuncia-guia">(Ke la-VÔ-ro fái?)</span></td><td>Que trabalho você faz?</td></tr>
+    <tr><td>15. Hai fratelli o sorelle? <button class="audio-btn" onclick="speak('Hai fratelli o sorelle?')">🔊</button></td><td><span class="ipa">/ˈai fraˈtɛl.li o soˈɾɛl.le/</span><br><span class="pronuncia-guia">(Ái fra-TÉL-li o so-RÉL-le?)</span></td><td>Você tem irmãos ou irmãs?</td></tr>
+    <tr><td>16. Sì, ho un fratello maggiore. <button class="audio-btn" onclick="speak('Sì, ho un fratello maggiore.')">🔊</button></td><td><span class="ipa">/ˈsi ɔ un fraˈtɛl.lo madˈdʒo.re/</span><br><span class="pronuncia-guia">(Sì, ó un fra-TÉL-lo ma-DJÔ-re)</span></td><td>Sim, eu tenho um irmão mais velho.</td></tr>
+    <tr><td>17. Chi è quella ragazza? <button class="audio-btn" onclick="speak('Chi è quella ragazza?')">🔊</button></td><td><span class="ipa">/ˈki ɛ ˈkwel.la raˈɡat.tsa/</span><br><span class="pronuncia-guia">(Qui é QUÉL-la ra-GÁT-tsa?)</span></td><td>Quem é aquela moça?</td></tr>
+    <tr><td>18. È la mia amica, si chiama Sofia. <button class="audio-btn" onclick="speak('È la mia amica, si chiama Sofia.')">🔊</button></td><td><span class="ipa">/ɛ la ˈmi.a aˈmi.ka si ˈkja.ma soˈfi.a/</span><br><span class="pronuncia-guia">(É la MÍ-a a-MÍ-ca, si QUIÁ-ma So-FÍ-a)</span></td><td>É a minha amiga, ela se chama Sofia.</td></tr>
+    <tr><td>19. Qual è il tuo numero di telefono? <button class="audio-btn" onclick="speak('Qual è il tuo numero di telefono?')">🔊</button></td><td><span class="ipa">/ˈkwal ɛ il ˈtu.o ˈnu.me.ro di teˈlɛ.fo.no/</span><br><span class="pronuncia-guia">(Quál é il TÚ-o NÚ-me-ro di te-LÉ-fo-no?)</span></td><td>Qual é o seu número de telefone?</td></tr>
+    <tr><td>20. Parli italiano? <button class="audio-btn" onclick="speak('Parli italiano?')">🔊</button></td><td><span class="ipa">/ˈpar.li i.taˈlja.no/</span><br><span class="pronuncia-guia">(PÁR-li i-ta-LIÁ-no?)</span></td><td>Você fala italiano?</td></tr>
+    <tr><td>21. Sì, parlo un po' di italiano. <button class="audio-btn" onclick="speak('Sì, parlo un po\' di italiano.')">🔊</button></td><td><span class="ipa">/ˈsi ˈpar.lo um pɔ di i.taˈlja.no/</span><br><span class="pronuncia-guia">(Sì, PÁR-lo um pó di i-ta-LIÁ-no)</span></td><td>Sim, falo um pouco de italiano.</td></tr>
+    <tr><td>22. Sei sposato o celibe? <button class="audio-btn" onclick="speak('Sei sposato o celibe?')">🔊</button></td><td><span class="ipa">/ˈsɛi spoˈza.to o ˈtʃɛ.li.be/</span><br><span class="pronuncia-guia">(Séi spo-ZÁ-to o TCHÊ-li-be?)</span></td><td>Você é casado ou solteiro?</td></tr>
+    <tr><td>23. Sono nubile. <button class="audio-btn" onclick="speak('Sono nubile.')">🔊</button></td><td><span class="ipa">/ˈso.no ˈnu.bi.le/</span><br><span class="pronuncia-guia">(SÔ-no NÚ-bi-le)</span></td><td>Sou solteira.</td></tr>
+    <tr><td>24. Hai un documento d'identità? <button class="audio-btn" onclick="speak('Hai un documento d\'identità?')">🔊</button></td><td><span class="ipa">/ˈai un do.kuˈmen.to di.den.tiˈta/</span><br><span class="pronuncia-guia">(Ái un do-cu-MÊN-to di-den-ti-TÁ?)</span></td><td>Você tem um documento de identidade?</td></tr>
+    <tr><td>25. Certo, ho il passaporto. <button class="audio-btn" onclick="speak('Certo, ho il passaporto.')">🔊</button></td><td><span class="ipa">/ˈtʃɛr.to ɔ il pas.saˈpɔr.to/</span><br><span class="pronuncia-guia">(TCHÉR-to, ó il pas-sa-PÓR-to)</span></td><td>Claro, eu tenho o passaporte.</td></tr>
+    <tr><td>26. Quando è il tuo compleanno? <button class="audio-btn" onclick="speak('Quando è il tuo compleanno?')">🔊</button></td><td><span class="ipa">/ˈkwan.do ɛ il ˈtu.o kom.pleˈan.no/</span><br><span class="pronuncia-guia">(QUÁN-do é il TÚ-o com-ple-ÁN-no?)</span></td><td>Quando é o seu aniversário?</td></tr>
+    <tr><td>27. Il mio compleanno è il 10 maggio. <button class="audio-btn" onclick="speak('Il mio compleanno è il 10 maggio.')">🔊</button></td><td><span class="ipa">/il ˈmi.o kom.pleˈan.no ɛ il ˈdjɛ.tʃi ˈmad.dʒo/</span><br><span class="pronuncia-guia">(Il MÍ-o com-ple-ÁN-no é il DIÉ-tchi MÁ-djo)</span></td><td>Meu aniversário é em 10 de maio.</td></tr>
+    <tr><td>28. Quali lingue parli? <button class="audio-btn" onclick="speak('Quali lingue parli?')">🔊</button></td><td><span class="ipa">/ˈkwa.li ˈliŋ.ɡwe ˈpar.li/</span><br><span class="pronuncia-guia">(QUÁ-li LÍN-gue PÁR-li?)</span></td><td>Quais línguas você fala?</td></tr>
+    <tr><td>29. Parlo portoghese, inglese e un po' di italiano. <button class="audio-btn" onclick="speak('Parlo portoghese, inglese e un po\' di italiano.')">🔊</button></td><td><span class="ipa">/ˈpar.lo por.toˈɡe.ze inˈɡle.ze e um pɔ di i.taˈlja.no/</span><br><span class="pronuncia-guia">(PÁR-lo por-to-GÊ-ze, in-GLÊ-ze e um pó di i-ta-LIÁ-no)</span></td><td>Falo português, inglês e um pouco de italiano.</td></tr>
+    <tr><td>30. Hai animali domestici? <button class="audio-btn" onclick="speak('Hai animali domestici?')">🔊</button></td><td><span class="ipa">/ˈai a.niˈma.li doˈmɛ.sti.tʃi/</span><br><span class="pronuncia-guia">(Ái a-ni-MÁ-li do-MÉS-ti-tchi?)</span></td><td>Você tem animais de estimação?</td></tr>
+    <tr><td>31. Sì, ho un cane e due gatti. <button class="audio-btn" onclick="speak('Sì, ho un cane e due gatti.')">🔊</button></td><td><span class="ipa">/ˈsi ɔ un ˈka.ne e ˈdu.e ˈɡat.ti/</span><br><span class="pronuncia-guia">(Sì, ó un CÁ-ne e DÚ-e GÁT-ti)</span></td><td>Sim, tenho um cachorro e dois gatos.</td></tr>
+    <tr><td>32. Cosa ti piace fare nel tempo libero? <button class="audio-btn" onclick="speak('Cosa ti piace fare nel tempo libero?')">🔊</button></td><td><span class="ipa">/ˈkɔ.za ti ˈpja.tʃe ˈfa.re nel ˈtɛm.po ˈli.be.ro/</span><br><span class="pronuncia-guia">(CÓ-za ti PIÁ-tche FÁ-re nel TÊM-po LÍ-be-ro?)</span></td><td>O que você gosta de fazer no tempo livre?</td></tr>
+    <tr><td>33. Mi piace ascoltare la musica. <button class="audio-btn" onclick="speak('Mi piace ascoltare la musica.')">🔊</button></td><td><span class="ipa">/mi ˈpja.tʃe a.skolˈta.re la ˈmu.zi.ka/</span><br><span class="pronuncia-guia">(Mi PIÁ-tche as-col-TÁ-re la MÚ-zi-ca)</span></td><td>Eu gosto de escutar música.</td></tr>
+    <tr><td>34. Perché sei qui in Italia? <button class="audio-btn" onclick="speak('Perché sei qui in Italia?')">🔊</button></td><td><span class="ipa">/perˈke ˈsɛi kwi in iˈta.lja/</span><br><span class="pronuncia-guia">(Per-KÉ séi cuí in i-TÁ-lia?)</span></td><td>Por que você está aqui na Itália?</td></tr>
+    <tr><td>35. Sono qui per studiare e per la cittadinanza. <button class="audio-btn" onclick="speak('Sono qui per studiare e per la cittadinanza.')">🔊</button></td><td><span class="ipa">/ˈso.no kwi per stuˈdja.re e per la tʃit.ta.diˈnan.tsa/</span><br><span class="pronuncia-guia">(SÔ-no cuí per stu-DIÁ-re e per la tchi-ta-di-NÁN-tsa)</span></td><td>Estou aqui para estudar e pela cidadania.</td></tr>
+    <tr><td>36. Qual è la tua e-mail? <button class="audio-btn" onclick="speak('Qual è la tua e-mail?')">🔊</button></td><td><span class="ipa">/ˈkwal ɛ la ˈtu.a eˈmɛil/</span><br><span class="pronuncia-guia">(Quál é la TÚ-a e-mêil?)</span></td><td>Qual é o seu e-mail?</td></tr>
+    <tr><td>37. Hai una domanda per me? <button class="audio-btn" onclick="speak('Hai una domanda per me?')">🔊</button></td><td><span class="ipa">/ˈai ˈu.na doˈman.da per me/</span><br><span class="pronuncia-guia">(Ái Ú-na do-MÁN-da per mé?)</span></td><td>Você tem uma pergunta para mim?</td></tr>
+    <tr><td>38. No, non ho domande, grazie. <button class="audio-btn" onclick="speak('No, non ho domande, grazie.')">🔊</button></td><td><span class="ipa">/ˈnɔ non ɔ doˈman.de ˈɡrat.tsje/</span><br><span class="pronuncia-guia">(Nó, non ó do-MÁN-de, GRÁ-tsie)</span></td><td>Não, não tenho perguntas, obrigado.</td></tr>
+    <tr><td>39. Come si chiama tuo padre? <button class="audio-btn" onclick="speak('Come si chiama tuo padre?')">🔊</button></td><td><span class="ipa">/ˈko.me si ˈkja.ma ˈtu.o ˈpa.dre/</span><br><span class="pronuncia-guia">(CÔ-me si QUIÁ-ma TÚ-o PÁ-dre?)</span></td><td>Como se chama seu pai?</td></tr>
+    <tr><td>40. Mio padre si chiama Giorgio. <button class="audio-btn" onclick="speak('Mio padre si chiama Giorgio.')">🔊</button></td><td><span class="ipa">/ˈmi.o ˈpa.dre si ˈkja.ma ˈdʒɔr.dʒo/</span><br><span class="pronuncia-guia">(MÍ-o PÁ-dre si QUIÁ-ma DJÓR-djo)</span></td><td>Meu pai se chama Giorgio.</td></tr>
+</table>
+
+<!-- Texto para Análise -->
+<h2>5. Texto para Análise: La Carta d'Identità</h2>
+<p><strong>Leitura em Italiano:</strong></p>
+<p>
+In Italia, uno dei documenti più importanti per ogni cittadino è la "Carta d'Identità". È molto più di un semplice documento per dimostrare l'età; è uno strumento essenziale per la vita di tutti i giorni. A differenza del Brasile, dove si usano vari documenti, in Italia la Carta d'Identità è richiesta per quasi tutto: per aprire un conto in banca, per firmare un contratto, per registrarsi in un hotel o anche per ritirare un pacco alla posta. Contiene le informazioni personali fondamentali: nome, cognome, data e luogo di nascita, residenza e, a volte, lo stato civile. Fino a poco tempo fa era un documento cartaceo, ma ora la nuova versione è elettronica (CIE), simile a una carta di credito, con un microchip che contiene i dati biometrici. Portare sempre con sé un documento è un'abitudine per gli italiani, perché le forze dell'ordine possono chiedere di identificarsi in qualsiasi momento. Per chi cerca la cittadinanza, ottenere la prima Carta d'Identità italiana è un momento di grande emozione.
+</p>
+<p><strong>Pergunta:</strong> Para que serve principalmente a "Carta d'Identità" na vida diária de um italiano, segundo o texto?</p>
+<ol type="A">
+  <li>Apenas para votar nas eleições.</li>
+  <li>Principalmente para viajar para outros países da Europa.</li>
+  <li>Para uma vasta gama de atividades diárias, como ir ao banco, assinar contratos e se registrar em hotéis.</li>
+</ol>
+<p><strong>Gabarito:</strong> <span class="gabarito-oculto">Resposta correta: C</span></p>
+
+<!-- Exercícios -->
+<h2>6. Exercícios de Fixação 📝</h2>
+<div class="secao-exercicios">
+  <h4>Exercícios</h4>
+  <ol class="exercise-list">
+    <li>Complete com a palavra interrogativa correta: "________ ti chiami?" -> <span class="gabarito-oculto">Come</span></li>
+    <li>Complete com a forma correta do verbo <em>avere</em>: "Noi _________ una macchina nuova." -> <span class="gabarito-oculto">abbiamo</span></li>
+    <li>Escolha o pronome correto: "(Loro/Voi) siete molto simpatici." -> <span class="gabarito-oculto">Voi</span></li>
+    <li>Complete com a palavra interrogativa correta: "________ è il tuo professore di italiano?" -> <span class="gabarito-oculto">Chi</span></li>
+    <li>Traduza para o italiano: "Ele tem 40 anos." -> <span class="gabarito-oculto">Lui ha quarant'anni.</span></li>
+    <li>Complete com a forma correta do verbo <em>avere</em>: "Tu _________ un fratello?" -> <span class="gabarito-oculto">hai</span></li>
+    <li>Complete com a palavra interrogativa correta: "________ abiti? In centro?" -> <span class="gabarito-oculto">Dove</span></li>
+    <li>Traduza para o italiano: "Nós temos uma pergunta." -> <span class="gabarito-oculto">Noi abbiamo una domanda.</span></li>
+    <li>Escolha o pronome correto: "(Lui/Io) vado a casa." -> <span class="gabarito-oculto">Io (ou omitido)</span></li>
+    <li>Complete com a forma correta do verbo <em>avere</em>: "I miei amici _________ una casa al mare." -> <span class="gabarito-oculto">hanno</span></li>
+  </ol>
+</div>
+
+<!-- Pronúncia -->
+<h2>8. Pronúncia e Repetição 🔉</h2>
+<div class="nota-dica">
+  <h4>Dica de Pronúncia: Intonação Interrogativa (A Melodia da Pergunta)</h4>
+  <p>Em italiano, muitas perguntas não mudam a ordem das palavras. Então, como saber se é uma afirmação ou uma pergunta? Pela <strong>entonação</strong>! A melodia da frase é a chave. Geralmente, em uma pergunta que pode ser respondida com "sim" ou "não", a voz sobe no final.</p>
+  <ul>
+    <li><strong>Afirmação (voz desce):</strong> Hai freddo. (Você está com frio.) <button class="audio-btn" onclick="speak('Hai freddo.')">🔊</button></li>
+    <li><strong>Pergunta (voz sobe):</strong> Hai freddo? (Você está com frio?) <button class="audio-btn" onclick="speak('Hai freddo?')">🔊</button></li>
+  </ul>
+  <p>Quando a pergunta começa com uma palavra interrogativa (<em>Chi?, Dove?, Come?</em>), a voz geralmente sobe na palavra interrogativa e depois desce no final da frase.</p>
+  <ul>
+    <li><strong>Exemplo:</strong> <strong>DO</strong>ve vai? <button class="audio-btn" onclick="speak('Dove vai?')">🔊</button></li>
+  </ul>
+   <p>Pratique ouvir e imitar essa melodia para fazer perguntas de forma mais natural.</p>
+</div>
+
+<!-- Expressões culturais -->
+<h2>9. Expressões Culturais 🇮🇹</h2>
+<div class="bloco-cultural">
+  <h4>A Diferença entre "Tu" e "Lei"</h4>
+  <p>Saber quando usar o informal <strong>"tu"</strong> e o formal <strong>"Lei"</strong> é crucial para "fare la bella figura". A regra geral é: use <strong>"tu"</strong> com crianças, jovens, amigos, família e colegas de trabalho próximos. Use <strong>"Lei"</strong> (sempre com letra maiúscula na escrita) com pessoas mais velhas que você não conhece, com figuras de autoridade (médicos, policiais, professores), em lojas, restaurantes e em qualquer situação formal. Na dúvida, comece sempre com "Lei". É um sinal de respeito. Se a outra pessoa quiser passar para o tratamento informal, ela dirá: <em>"Possiamo darci del tu"</em> (Podemos nos tratar por "tu").</p>
+</div>
+
+<!-- Resumo -->
+<h2>10. Resumo da Aula 📑</h2>
+<ul>
+  <li>O vocabulário de <strong>informações pessoais</strong> é a base para conhecer alguém.</li>
+  <li>O verbo <strong>avere</strong> é usado para posse e idade (<em>Ho 30 anni</em>, não "Sono 30 anni").</li>
+  <li>Os <strong>pronomes pessoais</strong> (<em>io, tu, lui, lei...</em>) são frequentemente omitidos, mas úteis para dar ênfase.</li>
+  <li>As <strong>palavras interrogativas</strong> (<em>Chi?, Cosa?, Dove?, Quando?, Perché?, Come?, Quale?, Quanto?</em>) são essenciais para formar perguntas.</li>
+</ul>
+
+<!-- Desafio -->
+<h2>11. Desafio da Aula 🚀</h2>
+<p>Crie um pequeno "cartão de identidade" imaginário para você em italiano. Escreva 5 frases com suas informações pessoais (reais ou inventadas). Use as perguntas que aprendeu hoje como guia. Exemplo: <em>"Mi chiamo..., ho ... anni, sono di..., abito a..., faccio..."</em>. É a sua chance de se apresentar completamente em italiano! <em>In bocca al lupo!</em></p>
+
+</body>
+</html>
